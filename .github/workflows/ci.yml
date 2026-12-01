@@ -1,7 +1,9 @@
-name: Beam wall mount v1 verification
+name: Beam wall mount v2 verification
 on:
   push:
+    branches: [v2]
   pull_request:
+    branches: [v2]
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +26,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: test-system-evidence
+          name: v2-test-system-evidence
           path: |
             logs/
             results/selftest_summary.json
@@ -38,21 +40,30 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - name: Install FreeCAD and native meshing libraries
-        run: sudo apt-get update && sudo apt-get install -y freecad libglu1-mesa libgl1
+      - name: Install pinned FreeCAD runtime
+        uses: mamba-org/setup-micromamba@v3
+        with:
+          environment-file: .github/freecad-environment.yml
+          cache-environment: true
+          post-cleanup: 'all'
+      - name: Verify the FreeCAD Python runtime
+        shell: bash -el {0}
+        run: |
+          python -c "import FreeCAD, Part; print('FreeCAD ' + '.'.join(FreeCAD.Version()[:3])); print('OpenCASCADE ' + str(Part.OCC_VERSION))"
+          echo "FREECAD_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+      - name: Install native meshing libraries
+        run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libgl1
       - name: Install tested Python dependencies
         run: python -m pip install -r requirements.lock
       - name: Recalculate fit and rerun CalculiX then audit every requirement
         env:
-          FREECAD_PYTHON: /usr/bin/python3
-          PYTHONPATH: /usr/lib/freecad-python3/lib:/usr/lib/freecad/lib
           OMP_NUM_THREADS: '1'
         run: python scripts/run_ci.py --mode full
       - name: Save all feedback after any engineering failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: engineering-evidence
+          name: v2-engineering-evidence
           retention-days: 30
           path: |
             logs/
