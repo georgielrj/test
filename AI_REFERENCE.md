@@ -55,3 +55,8 @@ Exit 0 = selected mode passes; 1 = FAIL; 2 = BLOCKED; 3 = execution ERROR. **A f
 - Never invent material certificates, wall condition, torque, print strength or load-test observations.
 - On a code/config/CAD change, rerun every affected stage and rebuild report/evidence hashes.
 - For release status and next actions, read the latest saved CI summary; do not infer status from this static guide.
+
+
+## V2 continuation
+
+The V2 corrective-action plan is `V2_CORRECTIVE_ACTION_PLAN.md`; its test inventory is `V2_TEST_MATRIX.md`. FreeCAD is provided by the pinned Conda-forge environment `.github/freecad-environment.yml`, and the workflow invokes its interpreter explicitly. Physical records live in `config/physical_acceptance_v2.json` and are audited against `config/qualification_plan_v2.json`. Do not mark a physical record PASS without real measurements, pre-approved criteria, operator/date and hash-verified evidence.

@@ -1,0 +1,296 @@
+{
+  "schema": "beam-wall-mount-qualification-plan-v2",
+  "version": "v2",
+  "policy": "No physical gate may pass on simulation, assumed dimensions, or an undocumented statement. A pass requires actual observations, approved acceptance criteria, named operator/date and retained evidence.",
+  "gates": [
+    {
+      "id": "fit:catalogue_tolerance_qualification",
+      "requirements": [
+        "R03",
+        "R15"
+      ],
+      "issue": "Nominal 31.55 mm plug does not fit every catalog tolerance condition; actual tube dimensions are unknown.",
+      "corrective_actions": [
+        "Measure both internal flats and corner clearances at both actual tube ends.",
+        "Compare measured profile with core and rib envelopes.",
+        "Revise core/ribs only from actual measurements; rebuild CAD, STEP, STL and dependent analyses.",
+        "Repeat both-end clearance and collision checks."
+      ],
+      "pass_condition": "Actual left/right measurements exist and delivered core passes both-end CAD checks.",
+      "required_evidence": [
+        "Tube measurement sheet",
+        "Instrument/method record",
+        "Updated CAD and fit report"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "fit:physical_press_fit",
+      "requirements": [
+        "R03",
+        "R05",
+        "R15"
+      ],
+      "issue": "CAD cannot establish insertion force, retention, rib damage, shrinkage or creep.",
+      "corrective_actions": [
+        "Approve maximum insertion and minimum retention limits before testing.",
+        "Print coupons and final bracket under controlled PETG process.",
+        "Measure insertion and extraction forces in actual tube; inspect damage.",
+        "Revise geometry/process and repeat until approved limits are met."
+      ],
+      "pass_condition": "Measured forces meet pre-approved protocol and no unacceptable damage occurs; do not invent limits after testing.",
+      "required_evidence": [
+        "Approved test protocol and limits",
+        "Actual dimensions",
+        "Force measurements",
+        "Photos and inspection"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:beam_length_mm",
+      "requirements": [
+        "R02"
+      ],
+      "issue": "No actual finished beam length is recorded.",
+      "corrective_actions": [
+        "Finish-cut and deburr tube without distorting its contact profile.",
+        "Measure finished length with a suitable instrument.",
+        "Record result, instrument, operator and date."
+      ],
+      "pass_condition": "Finished length is 399.5–400.5 mm inclusive.",
+      "required_evidence": [
+        "Dated measurement",
+        "Photo",
+        "Instrument identification"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:beam_lot_certificate",
+      "requirements": [
+        "R06"
+      ],
+      "issue": "Certificate for actual 6061-T6 beam lot is absent.",
+      "corrective_actions": [
+        "Obtain supplier material/lot certificate.",
+        "Match lot/heat ID to purchased beam.",
+        "Verify alloy 6061, temper T6 and ASTM B221; resolve mismatch."
+      ],
+      "pass_condition": "Traceable certificate identifies actual lot as 6061-T6 to ASTM B221.",
+      "required_evidence": [
+        "Supplier certificate",
+        "Purchase/delivery traceability"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:tube_openings_both_ends_mm",
+      "requirements": [
+        "R03"
+      ],
+      "issue": "Internal opening and corner dimensions are unknown at both ends.",
+      "corrective_actions": [
+        "Measure internal flats in two directions at left end.",
+        "Repeat at right end and measure corner clearances.",
+        "Record method, uncertainty and instrument."
+      ],
+      "pass_condition": "Both ends have positive, traceable flat-Y, flat-Z and corner-clearance measurements.",
+      "required_evidence": [
+        "Left/right measurement record",
+        "Instrument/method/uncertainty",
+        "Photos"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:selected_fit_coupon",
+      "requirements": [
+        "R03"
+      ],
+      "issue": "No coupon has been selected from actual tube measurements.",
+      "corrective_actions": [
+        "Select coupon range using measured tube geometry.",
+        "Print additional sizes if V1 coupons do not cover measured fit.",
+        "Test coupons in both ends and select against approved criteria.",
+        "Carry selected dimensions into bracket revision."
+      ],
+      "pass_condition": "Specific coupon measured, tested in both ends and accepted against approved criteria.",
+      "required_evidence": [
+        "Coupon dimensions",
+        "Tube fit observations",
+        "Selection rationale/protocol"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:press_fit_insertion_and_retention",
+      "requirements": [
+        "R03",
+        "R05"
+      ],
+      "issue": "No actual insertion/retention measurements exist.",
+      "corrective_actions": [
+        "Approve numeric force limits and test method in advance.",
+        "Measure insertion and extraction/retention at both ends or worst-case interface.",
+        "Inspect for cracking, rib crushing, slip and permanent deformation.",
+        "Revise and repeat if limits are missed."
+      ],
+      "pass_condition": "Measured forces meet pre-approved limits with no disallowed damage or movement.",
+      "required_evidence": [
+        "Approved protocol",
+        "Force/time data",
+        "Photos and inspection"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:printed_process_and_material",
+      "requirements": [
+        "R03",
+        "R05"
+      ],
+      "issue": "Nominal PETG settings do not qualify actual printed bracket.",
+      "corrective_actions": [
+        "Record PETG product/lot, storage, printer, orientation, temperatures, layer height, flow, cooling and infill.",
+        "Print representative specimens using same process.",
+        "Measure specimens and run pre-approved material/process tests.",
+        "Use process-specific results in updated structural assessment."
+      ],
+      "pass_condition": "Material lot and print process are traceable and meet pre-approved dimensional/mechanical criteria.",
+      "required_evidence": [
+        "Material lot record",
+        "Printer/slicer record",
+        "Specimen results and inspection"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:actual_wall_and_anchor_installation",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "issue": "Calculations assume solid C20/25 concrete; actual wall is unknown.",
+      "corrective_actions": [
+        "Identify substrate and verify strength/class and thickness.",
+        "Check anchor approval, edge distance, spacing, embedment and drill depth.",
+        "If substrate differs, redesign fastening system before installation.",
+        "Record hole cleaning, method and calibrated torque."
+      ],
+      "pass_condition": "Actual substrate is covered by selected anchor approval and installation meets manufacturer instructions; current model assumes solid C20/25 concrete, >=100 mm thick and >=60 mm edge distance.",
+      "required_evidence": [
+        "Substrate ID",
+        "Anchor approval/instructions",
+        "Measured dimensions",
+        "Installation/torque record"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:sleeve_projection_all_four_mm",
+      "requirements": [
+        "R04",
+        "R05"
+      ],
+      "issue": "No measurements prove all four sleeves stand proud of printed plates.",
+      "corrective_actions": [
+        "Measure each sleeve and local printed plate thickness.",
+        "Measure each assembled sleeve projection separately.",
+        "Adjust sleeve length or plate geometry if insufficient.",
+        "Check complete fixture stack against 10 mm anchor limit."
+      ],
+      "pass_condition": "All four projections >=0.1 mm and complete fixture stack <=10 mm.",
+      "required_evidence": [
+        "Four projection measurements",
+        "Fixture stack measurement",
+        "Photos"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:assembly_30N_proof_test",
+      "requirements": [
+        "R05"
+      ],
+      "issue": "No complete assembly proof test is recorded.",
+      "corrective_actions": [
+        "Have competent person approve directions, positions, footprint, duration, instrumentation and stop criteria.",
+        "Install complete assembly on qualified substrate/hardware.",
+        "Apply at least 30 N using approved sequence.",
+        "Record force/displacement; inspect cracks, slip, loosening and permanent deformation."
+      ],
+      "pass_condition": "Approved test reaches at least 30 N for all required cases and meets pre-approved damage/displacement limits; this does not prove long-term safety.",
+      "required_evidence": [
+        "Approved proof-test plan",
+        "Calibrated load/displacement data",
+        "Photos/inspection"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:sustained_load_environment",
+      "requirements": [
+        "R05"
+      ],
+      "issue": "Sustained load, PETG creep and environmental effects are unqualified.",
+      "corrective_actions": [
+        "Define intended service duration, temperature, humidity and exposure.",
+        "Approve limits and duration before testing.",
+        "Apply service load and monitor displacement/retention over time.",
+        "Inspect after exposure and revise design/material assessment if degradation occurs."
+      ],
+      "pass_condition": "Meets pre-approved displacement, retention and damage limits for declared service duration/environment.",
+      "required_evidence": [
+        "Approved protocol",
+        "Time-stamped load/temp/humidity",
+        "Displacement trend/final inspection"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:current_procurement_quotes",
+      "requirements": [
+        "R09"
+      ],
+      "issue": "BOM prices are historical, not verified current purchasing information.",
+      "corrective_actions": [
+        "Check each purchased BOM line and catalogue number.",
+        "Obtain current supplier quote or dated listing for each purchased item.",
+        "Record availability, price, currency, MOQ and excluded shipping/tax.",
+        "Keep currencies separate and distinguish order cash from consumed cost."
+      ],
+      "pass_condition": "Every purchased item has a dated current listing/quote matching exact catalogue ID and quantity/currency basis.",
+      "required_evidence": [
+        "Updated BOM",
+        "Dated quotes/listings",
+        "URLs/retrieval dates"
+      ],
+      "human_physical_verification": true
+    },
+    {
+      "id": "physical:provenance",
+      "requirements": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "issue": "No attributable operator/date/evidence index authenticates qualification records.",
+      "corrective_actions": [
+        "Assign competent operator to each activity.",
+        "Date and retain original measurements, observations and photos.",
+        "Index each evidence file by path and SHA-256 and link to gate.",
+        "Preserve failures and retests; do not overwrite earlier records."
+      ],
+      "pass_condition": "Every claimed physical PASS is attributable, contains observations and has hash-verified evidence.",
+      "required_evidence": [
+        "Operator/date register",
+        "Evidence index/hashes",
+        "Original test records"
+      ],
+      "human_physical_verification": true
+    }
+  ]
+}

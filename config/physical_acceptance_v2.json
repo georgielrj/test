@@ -1,0 +1,23 @@
+{
+  "schema": "beam-wall-mount-physical-records-v2",
+  "version": "v2",
+  "note": "All records intentionally start BLOCKED until real observations, approved criteria, operator/date and hash-verified evidence exist.",
+  "operator": null,
+  "test_date": null,
+  "records": {
+    "fit:catalogue_tolerance_qualification": null,
+    "fit:physical_press_fit": null,
+    "physical:beam_length_mm": null,
+    "physical:beam_lot_certificate": null,
+    "physical:tube_openings_both_ends_mm": null,
+    "physical:selected_fit_coupon": null,
+    "physical:press_fit_insertion_and_retention": null,
+    "physical:printed_process_and_material": null,
+    "physical:actual_wall_and_anchor_installation": null,
+    "physical:sleeve_projection_all_four_mm": null,
+    "physical:assembly_30N_proof_test": null,
+    "physical:sustained_load_environment": null,
+    "physical:current_procurement_quotes": null,
+    "physical:provenance": null
+  }
+}

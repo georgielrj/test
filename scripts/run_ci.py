@@ -29,7 +29,9 @@ REQUIRED_FILES={
  'scripts/run_fem.py':['R12','R13'], 'scripts/run_ci.py':['R14','R16','R17'], 'scripts/ci_support.py':['R16'],
  'scripts/render_fem.py':['R10'], 'results/fem_render.json':['R10'],
  'scripts/package_project.py':['R01'], 'tests/test_geometric_fit.py':['R15','R16'],
- 'tests/test_calculations.py':['R08','R16'], 'tests/test_ci_runner.py':['R16'],
+ 'tests/test_calculations.py':['R08','R16'], 'tests/test_ci_runner.py':['R16'], 'tests/test_qualification_plan.py':['R14','R16'], 'tests/test_qualification_records.py':['R14','R16'],
+ 'config/qualification_plan_v2.json':['R14','R16'], 'config/physical_acceptance_v2.json':['R14','R16'], 'scripts/check_qualification.py':['R14','R16'],
+ '.github/freecad-environment.yml':['R11','R16'], 'V2_CORRECTIVE_ACTION_PLAN.md':['R14','R17'], 'V2_TEST_MATRIX.md':['R14','R16'], 
  'cad/beam_400mm.step':['R02','R06'], 'cad/bracket.step':['R03','R11'],
  'cad/bracket_structural_core_only.step':['R11','R13'], 'cad/assembly.step':['R04','R11'],
  'cad/geometry_manifest.json':['R11'], 'mesh/bracket.stl':['R12'],
@@ -66,7 +68,7 @@ class CI:
         return c
 
     def remember_sources(self):
-        names=['config/design.json','requirement.md','scripts/run_ci.py','scripts/ci_support.py','scripts/build_cad.py','scripts/calculate.py','scripts/check_geometric_fit.py','scripts/run_fem.py','scripts/render_fem.py']
+        names=['config/design.json','config/qualification_plan_v2.json','config/physical_acceptance_v2.json','requirement.md','scripts/run_ci.py','scripts/ci_support.py','scripts/build_cad.py','scripts/calculate.py','scripts/check_geometric_fit.py','scripts/check_qualification.py','scripts/run_fem.py','scripts/render_fem.py']
         names += [p.relative_to(self.root).as_posix() for p in sorted((self.root/'tests').glob('test_*.py'))]
         for name in names:
             if (self.root/name).is_file():self.executed_sources.setdefault(name,sha256(self.root/name))
@@ -100,14 +102,14 @@ class CI:
         m=re.search(r'Ran\s+(\d+)\s+tests?',result['stdout']+'\n'+result['stderr'])
         self.unit_count=int(m.group(1)) if m else 0
         transcript=result['stdout']+'\n'+result['stderr']
-        mandatory_modules=['test_ci_runner','test_calculations','test_geometric_fit']
+        mandatory_modules=['test_ci_runner','test_calculations','test_geometric_fit','test_qualification_plan','test_qualification_records']
         modules_executed=all(name+'.' in transcript for name in mandatory_modules)
-        ok=result['returncode']==0 and self.unit_count>=20 and modules_executed
+        ok=result['returncode']==0 and self.unit_count>=60 and modules_executed
         self.functional=self.functional and ok
         self.stages.append({k:v for k,v in result.items() if k not in ['stdout','stderr']}|{'name':'unit_and_negative_tests','test_count':self.unit_count})
         self.record('unit_and_negative_tests',['R08','R15','R16'],'PASS' if ok else 'ERROR',
                     'Independent unit tests and deliberate-negative controls executed.',category='execution',
-                    observed={'exit_code':result['returncode'],'tests_run':self.unit_count,'mandatory_test_modules_executed':modules_executed},criterion='All three mandatory test modules executed; at least 20 tests; exit 0',
+                    observed={'exit_code':result['returncode'],'tests_run':self.unit_count,'mandatory_test_modules_executed':modules_executed},criterion='All five mandatory test modules executed; at least 60 tests; exit 0',
                     next_action='' if ok else 'Inspect the unittest failures in the CI log; repair implementation or fixtures without disabling controls.',evidence=[self.log_relative])
 
     def computational_stage(self,name,command,result_path,requirements):
@@ -216,7 +218,7 @@ class CI:
     def workflow_checks(self):
         p=self.root/'.github/workflows/ci.yml'
         if not p.exists():return
-        text=p.read_text();ok='scripts/run_ci.py' in text and 'if: always()' in text and 'upload-artifact' in text and 'continue-on-error' not in text
+        text=p.read_text();ok='scripts/run_ci.py' in text and 'if: always()' in text and 'upload-artifact' in text and 'continue-on-error' not in text and 'mamba-org/setup-micromamba@v3' in text and '.github/freecad-environment.yml' in text and 'micromamba run -n freecad-runtime' in text and 'apt-get install -y freecad' not in text
         try:
             import yaml
             obj=yaml.safe_load(text);ok=ok and isinstance(obj,dict) and isinstance(obj.get('jobs'),dict)
@@ -276,7 +278,7 @@ class CI:
         engineering=[c for c in self.checks if c.get('category') in ['numerical','geometry','physical']]
         failed=[c for c in self.checks if c['status'] in ['ERROR','FAIL']];blocked=[c for c in self.checks if c['status']=='BLOCKED']
         action='REPAIR_TEST_EXECUTION' if not self.functional else 'REVISE_FAILED_DESIGN_OR_ARTIFACTS' if failed else 'COMPLETE_PHYSICAL_QUALIFICATION' if blocked else 'ALL_RECORDED_GATES_PASS'
-        source_files=['config/design.json','requirement.md','scripts/run_ci.py','scripts/ci_support.py']+[p.relative_to(self.root).as_posix() for p in sorted((self.root/'tests').glob('test_*.py'))]
+        source_files=['config/design.json','config/qualification_plan_v2.json','config/physical_acceptance_v2.json','requirement.md','scripts/run_ci.py','scripts/ci_support.py','scripts/check_qualification.py']+[p.relative_to(self.root).as_posix() for p in sorted((self.root/'tests').glob('test_*.py'))]
         data={'schema':'beam-wall-mount-ci-v1','version':'v1','run_id':self.run_id,'mode':self.mode,'completed_at':now(),
               'test_system_functional':self.functional,'unit_tests_run':self.unit_count,'engineering_release':verdict if self.mode!='selftest' else 'NOT_EVALUATED',
               'artifact_complete':self.mode!='selftest' and bool(artifacts) and all(c['status']=='PASS' for c in artifacts),
@@ -315,6 +317,7 @@ def main():
         ci.guarded('calculations',lambda:ci.computational_stage('calculations',[sys.executable,'scripts/calculate.py','--root',str(ci.root)],'results/calculations.json',['R05','R08','R14']))
         ci.guarded('geometric_fit',lambda:ci.computational_stage('geometric_fit',[sys.executable,'scripts/check_geometric_fit.py','--root',str(ci.root)],'results/geometric_fit.json',['R02','R03','R04','R15']))
         ci.guarded('fem',lambda:ci.computational_stage('fem',[sys.executable,'scripts/run_fem.py','--root',str(ci.root),'--force' if args.mode=='full' else '--audit'],'results/fem_summary.json' if args.mode=='full' else 'results/fem_audit.json',['R05','R10','R12','R13']))
+        ci.guarded('qualification_records',lambda:ci.computational_stage('qualification_records',[sys.executable,'scripts/check_qualification.py','--root',str(ci.root)],'results/qualification_v2.json',['R02','R03','R04','R05','R06','R09','R15']))
         if args.mode=='full':
             ci.guarded('fem_figure',lambda:ci.computational_stage('fem_figure',[sys.executable,'scripts/render_fem.py','--root',str(ci.root)],'results/fem_render.json',['R10']))
         ci.guarded('artifacts',ci.artifacts);ci.guarded('physical',ci.physical)

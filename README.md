@@ -108,3 +108,8 @@ The native report was created from a copy of the source Google Doc to preserve i
 The BOM quotes are explicitly dated 17 November 2026 unless a row says otherwise. USD, EUR and GBP remain separate, and minimum-order cash differs from material consumed. Shipping, applicable taxes, labor, tools and print waste are excluded. Do not interpret an archived price or catalogue page as confirmation of current stock.
 
 Required physical evidence includes printed-process strength, measured tube openings, fit/retention, actual wall substrate and anchor installation, sleeve projection, proof loading and sustained/environmental loading. Do not build a safety-critical installation from this screening package without completing those requirements.
+
+
+## V2 corrective-action work
+
+V2 preserves the V1 baseline and adds a pinned Conda-forge FreeCAD runtime, a 14-gate qualification plan, a structured physical-evidence register and automated controls that reject unsupported PASS claims. See `V2_CORRECTIVE_ACTION_PLAN.md` and `V2_TEST_MATRIX.md`. Physical checks remain blocked until actual measurements and approved protocols exist.
