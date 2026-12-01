@@ -1,0 +1,1 @@
+V2 hosted CI retest requested after changing native CAD validation to use FreeCADCmd through the pinned conda-forge environment. This note records the retest trigger only; it is not test evidence or an engineering PASS.
