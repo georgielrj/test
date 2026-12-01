@@ -47,10 +47,9 @@ jobs:
           cache-environment: true
           post-cleanup: 'all'
       - name: Verify the FreeCAD Python runtime
-        shell: bash -el {0}
         run: |
-          python -c "import FreeCAD, Part; print('FreeCAD ' + '.'.join(FreeCAD.Version()[:3])); print('OpenCASCADE ' + str(Part.OCC_VERSION))"
-          echo "FREECAD_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          micromamba run -n freecad-runtime python -c "import FreeCAD, Part; print('FreeCAD ' + '.'.join(FreeCAD.Version()[:3])); print('OpenCASCADE ' + str(Part.OCC_VERSION))"
+          echo "FREECAD_PYTHON=$(micromamba run -n freecad-runtime which python)" >> "$GITHUB_ENV"
       - name: Install native meshing libraries
         run: sudo apt-get update && sudo apt-get install -y libglu1-mesa libgl1
       - name: Install tested Python dependencies
