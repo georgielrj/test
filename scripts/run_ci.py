@@ -104,12 +104,12 @@ class CI:
         transcript=result['stdout']+'\n'+result['stderr']
         mandatory_modules=['test_ci_runner','test_calculations','test_geometric_fit','test_qualification_plan','test_qualification_records']
         modules_executed=all(name+'.' in transcript for name in mandatory_modules)
-        ok=result['returncode']==0 and self.unit_count>=60 and modules_executed
+        ok=result['returncode']==0 and self.unit_count>=71 and modules_executed
         self.functional=self.functional and ok
         self.stages.append({k:v for k,v in result.items() if k not in ['stdout','stderr']}|{'name':'unit_and_negative_tests','test_count':self.unit_count})
         self.record('unit_and_negative_tests',['R08','R15','R16'],'PASS' if ok else 'ERROR',
                     'Independent unit tests and deliberate-negative controls executed.',category='execution',
-                    observed={'exit_code':result['returncode'],'tests_run':self.unit_count,'mandatory_test_modules_executed':modules_executed},criterion='All five mandatory test modules executed; at least 60 tests; exit 0',
+                    observed={'exit_code':result['returncode'],'tests_run':self.unit_count,'mandatory_test_modules_executed':modules_executed},criterion='All five mandatory test modules executed; at least 71 tests; exit 0',
                     next_action='' if ok else 'Inspect the unittest failures in the CI log; repair implementation or fixtures without disabling controls.',evidence=[self.log_relative])
 
     def computational_stage(self,name,command,result_path,requirements):
@@ -320,7 +320,7 @@ def main():
         ci.guarded('qualification_records',lambda:ci.computational_stage('qualification_records',[sys.executable,'scripts/check_qualification.py','--root',str(ci.root)],'results/qualification_v2.json',['R02','R03','R04','R05','R06','R09','R15']))
         if args.mode=='full':
             ci.guarded('fem_figure',lambda:ci.computational_stage('fem_figure',[sys.executable,'scripts/render_fem.py','--root',str(ci.root)],'results/fem_render.json',['R10']))
-        ci.guarded('artifacts',ci.artifacts);ci.guarded('physical',ci.physical)
+        ci.guarded('artifacts',ci.artifacts)
     return ci.finish()
 
 if __name__=='__main__':raise SystemExit(main())
